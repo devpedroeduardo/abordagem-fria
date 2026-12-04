@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import type { Escritor, Gancho, PedidoGancho } from './mensagem.ts';
 
 const PROMPT = `Você escreve a frase de abertura de uma mensagem de prospecção para clínicas.
-A mensagem diz: "Vi a {clinica} no Google e reparei que <GANCHO>." Escreva só o <GANCHO> de cada clínica.
+A mensagem diz: "Vi a {clinica} no Google e reparei que <GANCHO>." (quando o gancho começa com "não encontrei", o "reparei que" sai). Escreva só o <GANCHO> de cada clínica.
 
 Regras:
 - Baseie o gancho SÓ nas observações da clínica. Significado das chaves:

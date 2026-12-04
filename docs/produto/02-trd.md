@@ -43,7 +43,7 @@
 - **Entrada da IA:**
   - a mensagem-base 2 (clínicas) aprovada em `negocio/prospeccao.md`;
   - as observações em JSON, cada uma com a fonte.
-- **A IA escreve só o gancho** ("reparei que ...") e o artigo do nome (o/a). O resto é o texto aprovado, montado pelo código (`MENSAGEM_BASE` em `src/core/mensagem.ts`).
+- **A IA escreve só o gancho** ("reparei que ..."; quando começa com "não encontrei", entra sem o "reparei que", desde 2026-12-04) e o artigo do nome (o/a). O resto é o texto aprovado, montado pelo código (`MENSAGEM_BASE` em `src/core/mensagem.ts`).
 - Clínica sem nenhuma observação (site completo): não ganha mensagem.
 - **Barreira, que recusa a mensagem quando ela:**
   - cita observação que não está no JSON;
