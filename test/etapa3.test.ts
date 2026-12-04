@@ -56,6 +56,7 @@ test('mensagem montada sobre o texto aprovado', () => {
   const m = montarMensagem('Clínica Vale Verde', 'Ainda não tem um site próprio.');
   assert.match(m, /^Olá! Aqui é o Pedro Eduardo, desenvolvedor de Sobral, atendo toda a região\./);
   assert.match(m, /Vi a Clínica Vale Verde no Google e reparei que ainda não tem um site próprio\./);
+  assert.match(montarMensagem('Clínica Vale Verde', 'Não encontrei um site próprio de vocês, só o Instagram.'), /Vi a Clínica Vale Verde no Google e não encontrei um site próprio de vocês, só o Instagram\./, 'sem "reparei que não encontrei"');
   assert.match(m, /como ficaria o site da Clínica Vale Verde, sem compromisso/);
   assert.ok(!m.includes('—'));
 });

@@ -1,11 +1,11 @@
-// Etapa 3: mensagem. A IA escreve só o gancho ("reparei que ..."); o resto é o texto aprovado
+// Etapa 3: mensagem. A IA escreve só o gancho ("reparei que ..." ou "não encontrei ..."); o resto é o texto aprovado
 // pelo Pedro (negocio/prospeccao.md, mensagem-base 2, ajustada em 2026-11-18). Barreira contra invenção.
 import type { Achado, ChaveObservacao, Observacao } from './tipos.ts';
 
 export const MENSAGEM_BASE = [
   'Olá! Aqui é o Pedro Eduardo, desenvolvedor de Sobral, atendo toda a região.',
   '',
-  'Vi {a} {clinica} no Google e reparei que {gancho}.',
+  'Vi {a} {clinica} no Google e {gancho}.',
   '',
   'Eu faço sites para clínicas e consultórios: serviços, equipe, localização e um botão que leva direto para o WhatsApp de agendamento, com o Google Meu Negócio ajustado junto.',
   '',
@@ -68,7 +68,12 @@ export function montarMensagem(clinica: string, gancho: string, artigo: string =
   return MENSAGEM_BASE.replaceAll('{clinica}', clinica)
     .replace('{a}', o ? 'o' : 'a')
     .replace('{da}', o ? 'do' : 'da')
-    .replace('{gancho}', g.charAt(0).toLowerCase() + g.slice(1));
+    .replace('{gancho}', comAbertura(g.charAt(0).toLowerCase() + g.slice(1)));
+}
+
+// "reparei que não encontrei" soa estranho (2026-12-04): o gancho que já começa com "não encontrei" entra direto.
+function comAbertura(g: string): string {
+  return /^n[aã]o encontrei\b/i.test(g) ? g : `reparei que ${g}`;
 }
 
 export function pedidoDe(id: string, clinica: string, observacoes: Observacao[], achados: Achado[]): PedidoGancho {

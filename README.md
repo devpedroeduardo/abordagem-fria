@@ -46,7 +46,7 @@ Trecho do relatório gerado:
 ```
 Olá! Aqui é o Pedro Eduardo, desenvolvedor de Sobral, atendo toda a região.
 
-Vi a Clínica Vale Verde no Google e reparei que não encontrei um site próprio de vocês, só o Instagram.
+Vi a Clínica Vale Verde no Google e não encontrei um site próprio de vocês, só o Instagram.
 
 Eu faço sites para clínicas e consultórios: serviços, equipe, localização e um botão que leva direto para o WhatsApp de agendamento, com o Google Meu Negócio ajustado junto.
 
